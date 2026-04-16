@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+*.egg-info/
+*.root
+*.txt
+*.csv
+*.png
+*.pdf
+.DS_Store
+!requirements.txt
