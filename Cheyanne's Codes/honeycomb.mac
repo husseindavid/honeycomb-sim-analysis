@@ -1,0 +1,35 @@
+ #/control/verbose 2
+#/CDMS/verbose 1
+
+# Honeycomb stack
+/CDMS/Detector stack-honeycomb
+/CDMS/updateGeom
+
+
+# Spherical neutron source
+/CDMS/Source sphere
+/CDMS/Sphere/Radius 8.4 cm
+/CDMS/Sphere/Lambertian true
+/CDMS/Sphere/AddSpectrum Cf252N 1
+
+// flux counter will use copper box and loop through individual zips
+/CDMS/StepCounter flux
+/CDMS/FluxCounter/setParticleVolume neutron cuBox
+/CDMS/FluxCounter/setParticleVolume neutron Zip
+
+// uncomment vis when not submitting as batch job to get visualization
+#/vis/open OGL 700x700
+#/vis/viewer/set/style surface
+#/vis/viewer/set/autoRefresh false
+#/vis/viewer/set/upVector 0 0 1
+#/vis/viewer/set/viewpointVector 1 1 1
+#/vis/drawVolume
+#/vis/scene/endOfEventAction accumulate
+#/vis/viewer/set/autoRefresh true
+#/vis/scene/add/trajectories
+
+/CDMS/writeTrees true
+/run/autoSeed
+/run/beamOn 10000000
+
+#/vis/geometry/set/visibility cuBox 0 false[
