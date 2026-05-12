@@ -17,7 +17,6 @@ On Fir, these are available inside the Apptainer container after `module load sc
 - `honeycomb/io.py` — Load SuperSim ROOT files into DataFrames
 - `honeycomb/cuts.py` — Event selection cuts (volume, cluster, etc.)
 - `honeycomb/plotting.py` — Spectrum and diagnostic plots
-- `honeycomb/geometry.py` — Detector constants and geometry utilities
 
 ## Usage
 
