@@ -1,1 +1,1 @@
-from . import io, cuts, plotting, geometry
+from . import io, cuts, plotting
