@@ -120,30 +120,6 @@ def spectrum_comparison(stages, bins=100, erange=None, log_y=True,
     return ax
 
 
-def wafer_multiplicity(hits_df, title="Wafer multiplicity per event"):
-    """Bar chart of how many wafers each event deposits energy in.
-
-    Parameters
-    ----------
-    hits_df : DataFrame
-        Hit-level data with EventNum and DetNum columns.
-    title : str
-        Plot title.
-    """
-    n_wafers = hits_df.groupby("EventNum")["DetNum"].nunique()
-    counts = n_wafers.value_counts().sort_index()
-
-    fig, ax = plt.subplots(figsize=(7, 4))
-    ax.bar(counts.index, counts.values, edgecolor="black", linewidth=0.5)
-    ax.set_xlabel("Number of wafers hit")
-    ax.set_ylabel("Number of events")
-    ax.set_title(title)
-    ax.set_xticks(counts.index)
-    ax.grid(True, axis="y", alpha=0.3)
-    plt.tight_layout()
-
-    return ax
-
 
 def survival_table(stages):
     """Print a summary table of how many events survive each cut stage.
