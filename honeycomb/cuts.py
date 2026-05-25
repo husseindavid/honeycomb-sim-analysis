@@ -88,3 +88,30 @@ def energy(event_df, hits_df, max_eV=100.0):
           f"({n_before - n_after} removed, {100 * n_after / n_before:.1f}% kept)")
 
     return event_df, hits_df
+
+
+def volume(event_df, hits_df,
+           inner_zips=(3, 4, 5, 6, 7, 8, 9, 10, 11, 12),
+           half_side_m=0.02):
+    """Fiducial volume cut: keep only events whose hits are all in the inner
+    wafers and within a central square on the wafer face.
+
+    Removes events with any hit in outer wafers (1,2,13,14) or outside
+    the central square defined by |x| < half_side_m and |y| < half_side_m..
+    """
+    outer_events = hits_df[~hits_df["DetNum"].isin(inner_zips)]["EventNum"].unique()
+    outside_events = hits_df[
+        (hits_df["X1"].abs() > half_side_m) | (hits_df["Y1"].abs() > half_side_m)
+    ]["EventNum"].unique()
+
+    bad_events = np.union1d(outer_events, outside_events)
+
+    n_before = len(event_df)
+    event_df = event_df[~event_df["EventNum"].isin(bad_events)].copy()
+    hits_df = hits_df[~hits_df["EventNum"].isin(bad_events)].copy()
+    n_after = len(event_df)
+
+    print(f"Volume cut: {n_before} -> {n_after} events "
+          f"({n_before - n_after} removed, {100 * n_after / n_before:.1f}% kept)")
+
+    return event_df, hits_df
