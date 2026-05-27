@@ -17,23 +17,6 @@ def _event_energy_keV(hits_df):
 def spectrum(hits_df, bins=100, erange=None, log_y=True, log_x=False,
              title="Event energy spectrum", ax=None):
     """Histogram of total deposited energy per event in keV.
-
-    Parameters
-    ----------
-    hits_df : DataFrame
-        Hit-level data with EventNum and Edep columns.
-    bins : int
-        Number of histogram bins.
-    erange : tuple or None
-        (min_keV, max_keV) range. If None, auto from data.
-    log_y : bool
-        Log scale on y-axis.
-    log_x : bool
-        Log scale on x-axis. If True, bins are log-spaced.
-    title : str
-        Plot title.
-    ax : matplotlib Axes or None
-        Axes to draw on. If None, creates a new figure.
     """
     energy = _event_energy_keV(hits_df)
 
@@ -69,21 +52,6 @@ def spectrum(hits_df, bins=100, erange=None, log_y=True, log_x=False,
 def spectrum_comparison(stages, bins=100, erange=None, log_y=True,
                         log_x=False, title="Cut comparison spectrum"):
     """Overlay event energy spectra for multiple cut stages.
-
-    Parameters
-    ----------
-    stages : list of (str, DataFrame)
-        Each entry is (label, hits_df).
-    bins : int
-        Number of histogram bins.
-    erange : tuple or None
-        (min_keV, max_keV) range. If None, auto from first stage.
-    log_y : bool
-        Log scale on y-axis.
-    log_x : bool
-        Log scale on x-axis.
-    title : str
-        Plot title.
     """
     fig, ax = plt.subplots(figsize=(9, 5))
 
@@ -123,15 +91,6 @@ def spectrum_comparison(stages, bins=100, erange=None, log_y=True,
 
 def survival_table(stages):
     """Print a summary table of how many events survive each cut stage.
-
-    Parameters
-    ----------
-    stages : list of (str, DataFrame)
-        Each entry is (label, hits_df). First entry is the starting point.
-
-    Returns
-    -------
-    DataFrame with columns: Cut, Events, Removed, % Kept, Cumulative % Kept.
     """
     rows = []
     n_start = None
@@ -167,17 +126,6 @@ def event_summary(hits_df, event_df=None):
 
     For each surviving event, shows total energy, number of hits,
     wafers hit, and first-hit position and energy.
-
-    Parameters
-    ----------
-    hits_df : DataFrame
-        Hit-level data (already cut).
-    event_df : DataFrame or None
-        Event-level data. If provided, merges HitsPerEvent and ZipsPerEvent.
-
-    Returns
-    -------
-    DataFrame with one row per event.
     """
     grouped = hits_df.groupby("EventNum")
 
