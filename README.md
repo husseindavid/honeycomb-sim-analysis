@@ -15,18 +15,15 @@ On Fir, these are available inside the Apptainer container after `module load sc
 ## Package overview
 
 - `honeycomb/io.py` — Load SuperSim ROOT files into DataFrames
+- `honeycomb/detector.py` — Models detector response effects (dead TES streets)
 - `honeycomb/cuts.py` — Event selection cuts (volume, cluster, etc.)
 - `honeycomb/plotting.py` — Spectrum and diagnostic plots
 
 ## Usage
 
-```python
-from honeycomb import io, cuts, plotting
-```
-
 Example notebooks are in `notebooks/`.
 
 ## Input data
 
-This package expects SuperSim ROOT output (raw or CombineTrees-merged).
+This package expects SuperSim ROOT output (~~raw or~~ CombineTrees-merged).
 
